@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Register</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="page-wrapper">
+    <div class="card">
+        <div class="text-center">
+            <div class="brand">LT</div>
+            <h1 class="title">Create account</h1>
+            <p class="subtitle">
+                Register a new user to test authentication, validation, and boundary conditions.
+            </p>
+        </div>
+
+        <form th:action="@{/register}" th:object="${registerRequest}" method="post">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input id="username" type="text" th:field="*{username}" placeholder="Choose a username">
+                <div class="field-error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input id="password" type="password" th:field="*{password}" placeholder="Create a password">
+                <div class="helper-text">Password must be between 8 and 12 characters.</div>
+                <div class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+            </div>
+
+            <div class="message message-error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+            <button type="submit" class="btn btn-success">Register</button>
+        </form>
+
+        <div class="link-row">
+            Already have an account? <a th:href="@{/login}">Login here</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

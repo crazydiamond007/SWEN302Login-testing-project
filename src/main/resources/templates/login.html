@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Login</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="page-wrapper">
+    <div class="card">
+        <div class="text-center">
+            <div class="brand">LT</div>
+            <h1 class="title">Welcome back</h1>
+            <p class="subtitle">
+                Sign in to access the login testing system dashboard.
+            </p>
+        </div>
+
+        <div th:if="${param.error}" class="message message-error">
+            Invalid username or password.
+        </div>
+
+        <div th:if="${param.logout}" class="message message-success">
+            You have logged out successfully.
+        </div>
+
+        <div th:if="${param.registered}" class="message message-success">
+            Registration successful. You can now log in.
+        </div>
+
+        <form th:action="@{/login}" method="post">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input id="username" type="text" name="username" placeholder="Enter your username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input id="password" type="password" name="password" placeholder="Enter your password" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+
+        <div class="link-row">
+            Don’t have an account? <a th:href="@{/register}">Create one</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

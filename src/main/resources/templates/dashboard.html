@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Dashboard</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="page-wrapper">
+    <div class="card card-wide">
+        <div class="dashboard-header">
+            <div>
+                <span class="badge">Authenticated Session</span>
+                <h1 class="title" style="margin-top: 12px;">Login Testing Dashboard</h1>
+                <p class="subtitle" style="margin-bottom: 0;">
+                    The user has logged in successfully and been redirected to the protected dashboard.
+                </p>
+            </div>
+
+            <div>
+                <a th:href="@{/logout}" class="btn-danger">Logout</a>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="stat-box">
+                <div class="stat-title">Valid Login</div>
+                <div class="stat-value">Passed</div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-title">Access Control</div>
+                <div class="stat-value">Active</div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-title">Password Rule</div>
+                <div class="stat-value">8–12</div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-title">Project Status</div>
+                <div class="stat-value">Ready</div>
+            </div>
+        </div>
+
+        <div class="note-box">
+            This dashboard serves as evidence that protected routes are only accessible after successful authentication.
+            It also supports the functional login test case required in the project.
+        </div>
+    </div>
+</div>
+</body>
+</html>
